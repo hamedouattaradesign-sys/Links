@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent d’artistes · Hamed Ouattara / SHO</title>
+<meta name="description" content="Agent d’artistes personnel de Hamed Ouattara — Studio Hamed Ouattara (SHO). Bio, œuvres, collections, contacts, orientation galerie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg-elevated: #141414;
+  --bg-bubble: #1a1a1a;
+  --border: #252525;
+  --text: #ffffff;
+  --muted: #888888;
+  --subtle: #666666;
+  --gold: #d4af7a;
+  --gold-dim: #3a2f1f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #121212 0%, var(--bg) 100%);
+}
+
+.topbar img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.topbar-text { flex: 1; min-width: 0; }
+
+.topbar h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.topbar p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.back {
+  color: var(--subtle);
+  text-decoration: none;
+  font-size: 13px;
+  white-space:nowrap;
+}
+
+.back:hover { color: var(--gold); }
+
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.msg {
+  max-width: 92%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  animation: rise 0.35s ease;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg.agent {
+  align-self: flex-start;
+  background: var(--bg-bubble);
+  border: 1px solid var(--border);
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #1a1a1a 0%, #252018 100%);
+  border: 1px solid var(--gold-dim);
+  color: #f5f0e6;
+}
+
+.msg a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.msg a:hover { border-bottom-color: var(--gold); }
+
+.msg strong { color: var(--gold); font-weight: 500; }
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 20px 12px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: #cccccc;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.composer-wrap {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  background: #0d0d0d;
+  padding: 14px 20px 20px;
+}
+
+.composer {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.composer textarea {
+  flex: 1;
+  resize: none;
+  min-height: 48px;
+  max-height: 140px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-bubble);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  outline: none;
+}
+
+.composer textarea:focus {
+  border-color: #3a3a3a;
+}
+
+.composer button {
+  appearance: none;
+  border: none;
+  background: var(--gold);
+  color: #1a140c;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 18px;
+  height: 48px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.composer button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.composer button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+
+.hint {
+  max-width: 720px;
+  margin: 8px auto 0;
+  font-size: 11px;
+  color: var(--subtle);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .topbar h1 { font-size: 16px; }
+  .msg { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <img src="../logo-sho.jpg" alt="Studio Hamed Ouattara">
+  <div class="topbar-text">
+    <h1>Agent d’artistes</h1>
+    <p>Hamed Ouattara · Studio SHO</p>
+  </div>
+  <a class="back" href="../index.html">← Links</a>
+</header>
+
+<main class="chat" id="chat" aria-live="polite"></main>
+
+<div class="suggestions" id="suggestions"></div>
+
+<div class="composer-wrap">
+  <form class="composer" id="form">
+    <textarea id="input" rows="1" placeholder="Posez une question sur Hamed, le studio, les collections…" required></textarea>
+    <button type="submit" id="send">Envoyer</button>
+  </form>
+  <p class="hint">Réponses basées sur la connaissance officielle SHO · FR / EN</p>
+</div>
+
+<script src="./knowledge.js"></script>
+<script>
+(function () {
+  const K = window.SHO_KNOWLEDGE;
+  const chat = document.getElementById("chat");
+  const form = document.getElementById("form");
+  const input = document.getElementById("input");
+  const send = document.getElementById("send");
+  const suggestionsEl = document.getElementById("suggestions");
+
+  const SUGGESTIONS = [
+    "Qui est Hamed Ouattara ?",
+    "Parle-moi de Bolibana",
+    "Quelles collections muséales ?",
+    "Comment contacter le studio ?",
+    "Write a short English bio",
+    "Draft Instagram caption (FR)"
+  ];
+
+  function linkify(text) {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+      .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1">$1</a>');
+  }
+
+  function addMessage(role, text) {
+    const el = document.createElement("div");
+    el.className = "msg " + role;
+    el.innerHTML = linkify(text);
+    chat.appendChild(el);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function renderSuggestions() {
+    suggestionsEl.innerHTML = "";
+    SUGGESTIONS.forEach(function (label) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = label;
+      btn.addEventListener("click", function () {
+        input.value = label;
+        form.requestSubmit();
+      });
+      suggestionsEl.appendChild(btn);
+    });
+  }
+
+  function norm(s) {
+    return s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function answer(raw) {
+    const q = norm(raw);
+
+    if (/(bonjour|hello|salut|bonsoir|hi\b)/.test(q)) {
+      return (
+        "Bonjour — je suis l’**agent d’artistes** de **Hamed Ouattara** (Studio SHO).\n\n" +
+        "Je peux vous parler de sa pratique, de Bolibana, des collections muséales, des contacts officiels, ou rédiger une bio / légende.\n\n" +
+        "Que puis-je faire pour vous ?"
+      );
+    }
+
+    if (/(instagram|legende|caption|post)/.test(q)) {
+      const fr = !/\b(en|english)\b/.test(q) || /\b(fr|francais)\b/.test(q);
+      if (fr) {
+        return (
+          "Proposition de légende Instagram :\n\n" +
+          "Du fût au geste.\n" +
+          "À Ouagadougou, Studio Hamed Ouattara transforme la matière industrielle en forme sculpturale — mémoire du Sahel, design contemporain.\n\n" +
+          "studiohamedouattara.com\n" +
+          "@studiohamedouattara"
+        );
+      }
+      return (
+        "Instagram caption draft:\n\n" +
+        "From oil drum to sculptural form.\n" +
+        "In Ouagadougou, Studio Hamed Ouattara turns industrial remnant into collectible design — West African memory, contemporary craft.\n\n" +
+        "studiohamedouattara.com\n" +
+        "@studiohamedouattara"
+      );
+    }
+
+    if (/(bio|biographie|who is|qui est|presentation|about)/.test(q)) {
+      const en = /\b(en|english|short english|write a short)\b/.test(q);
+      if (en) {
+        return (
+          "**Hamed Ouattara** (b. 1971, Ouagadougou) is a multidisciplinary artist and designer, founder of Studio Hamed Ouattara (SHO, 2002). " +
+          "Known for transforming discarded industrial oil drums into sculptural furniture and collectible design, his practice bridges West African material culture, sustainability, and contemporary form.\n\n" +
+          "Represented by **Friedman Benda**, New York. Permanent collections include the V&A, Centre Pompidou, Vitra Design Museum, Brooklyn Museum, and Denver Art Museum."
+        );
+      }
+      return (
+        "**Hamed Ouattara** (né en 1971 à Ouagadougou) est un artiste et designer multidisciplinaire, fondateur de **Studio Hamed Ouattara (SHO)** en 2002.\n\n" +
+        K.practice.signature + "\n\n" +
+        "Représenté par **Friedman Benda** (New York). Ses œuvres figurent dans les collections permanentes du V&A, du Centre Pompidou, du Vitra Design Museum, du Brooklyn Museum et du Denver Art Museum.\n\n" +
+        "Formation : Fondation Olorun ; ENSCI Paris (2003)."
+      );
+    }
+
+    if (/(bolibana|bamana)/.test(q)) {
+      return (
+        "**Bolibana** — " + K.bolibana.meaning + "\n\n" +
+        K.bolibana.note + "\n\n" +
+        "Galerie : " + K.bolibana.gallery + "\n" +
+        K.bolibana.url
+      );
+    }
+
+    if (/(collection|musee|museum|pompidou|vitra|brooklyn|denver|v&a|va\b)/.test(q)) {
+      return (
+        "Collections permanentes :\n\n• " +
+        K.collections.join("\n• ")
+      );
+    }
+
+    if (/(pratique|matiere|materiau|fut|oil drum|upcycl|sculpture|design|oeuvre)/.test(q)) {
+      return (
+        "**Pratique**\n" + K.practice.signature + "\n\n" +
+        "**Matériaux**\n• " + K.practice.materials.join("\n• ") + "\n\n" +
+        "**Thèmes**\n• " + K.practice.themes.join("\n• ")
+      );
+    }
+
+    if (/(prix|price|acheter|buy|acquisition|vente|available|disponib)/.test(q)) {
+      return (
+        "Je ne communique pas de prix ni de disponibilités ici.\n\n" +
+        K.routing.sales + "\n\n" +
+        "Galerie : " + K.contacts.friedmanBenda + "\n" +
+        "Studio : " + K.contacts.email
+      );
+    }
+
+    if (/(contact|email|whatsapp|telephone|phone|joindre|ecrire)/.test(q)) {
+      return (
+        "**Contacts officiels Studio SHO**\n\n" +
+        "Email : " + K.contacts.email + "\n" +
+        "WhatsApp / Burkina : " + K.contacts.phoneBF + "\n" +
+        "USA : " + K.contacts.phoneUS + "\n" +
+        "Site : " + K.contacts.website + "\n" +
+        "Instagram : " + K.contacts.instagram + "\n\n" +
+        K.routing.studio + "\n" +
+        K.routing.sales
+      );
+    }
+
+    if (/(galerie|friedman|benda|represent)/.test(q)) {
+      return (
+        "Hamed Ouattara est représenté par **Friedman Benda**, New York.\n\n" +
+        K.contacts.friedmanBenda + "\n" +
+        "Expo Bolibana : " + K.bolibana.url
+      );
+    }
+
+    if (/(expo|exhibition|foire|fair|homo faber|dakar|miami)/.test(q)) {
+      return (
+        "Présences et plateformes notables :\n\n• " +
+        K.platforms.join("\n• ") +
+        "\n\nPour le calendrier exact d’une date, confirmez auprès du studio ou de Friedman Benda."
+      );
+    }
+
+    if (/(distinction|award|prix|medaille|chevalier|ordre)/.test(q) && !/(acheter|price)/.test(q)) {
+      return "Distinctions :\n\n• " + K.awards.join("\n• ");
+    }
+
+    if (/(studio|sho|ouagadougou|atlanta|artisan)/.test(q)) {
+      return (
+        "**Studio Hamed Ouattara (SHO)** — fondé en " + K.identity.foundedStudio + " à Ouagadougou.\n\n" +
+        "Le studio forme et collabore avec des artisans locaux (soudure, métallurgie, production). " +
+        "Ancrages : " + K.identity.bases.join(" · ") + ".\n\n" +
+        "Site : " + K.contacts.website
+      );
+    }
+
+    if (/(merci|thanks)/.test(q)) {
+      return "Avec plaisir. Je reste disponible pour une bio, un contact, Bolibana, ou une légende réseaux.";
+    }
+
+    return (
+      "Je peux vous aider sur :\n\n" +
+      "• Biographie (FR / EN)\n" +
+      "• Pratique & matériaux\n" +
+      "• Bolibana\n" +
+      "• Collections muséales\n" +
+      "• Contacts studio / Friedman Benda\n" +
+      "• Légendes Instagram\n\n" +
+      "Reformulez votre question, ou choisissez une suggestion ci-dessous."
+    );
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    addMessage("user", text);
+    input.value = "";
+    input.style.height = "auto";
+    send.disabled = true;
+    setTimeout(function () {
+      addMessage("agent", answer(text));
+      send.disabled = false;
+      input.focus();
+    }, 280);
+  });
+
+  input.addEventListener("input", function () {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 140) + "px";
+  });
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  addMessage(
+    "agent",
+    "Bonjour Hamed — et bienvenue.\n\n" +
+    "Je suis votre **agent d’artistes** pour **Studio Hamed Ouattara**. " +
+    "Je connais votre parcours (Ouagadougou, SHO, Friedman Benda, Bolibana, collections V&A / Pompidou / Vitra / Brooklyn / Denver) et je peux rédiger ou orienter.\n\n" +
+    "Demandez une bio, un contact, une légende, ou des faits sur la pratique."
+  );
+  renderSuggestions();
+})();
+</script>
+</body>
+</html>
